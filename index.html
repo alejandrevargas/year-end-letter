@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year End ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ffe6ef,#f7bfd2,#fce7ee);
+  font-family: Georgia,serif;
+  color: #75445b;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  color: #a64d70;
+  font-size: clamp(25px,6vw,36px);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #986078;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+.envelope-wrap {
+  cursor: pointer;
+  margin: 40px auto 25px;
+}
+
+.envelope {
+  position: relative;
+  width: min(290px,80vw);
+  height: 185px;
+  margin: auto;
+  background: #e98caf;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #b85b7b44;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5abc5;
+  clip-path: polygon(0 0,50% 58%,100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .8s ease;
+}
+
+.envelope:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #df7fa5;
+  clip-path: polygon(0 100%,50% 48%,100% 100%);
+  z-index: 2;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  z-index: 4;
+  top: 72px;
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff0f5;
+  color: #bd527c;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.tap {
+  font-size: 14px;
+  color: #96536c;
+  margin-top: 15px;
+}
+
+.letter {
+  display: none;
+  background: #fffafc;
+  padding: 35px 25px;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px #a94e7130;
+  text-align: left;
+  animation: appear 1s ease;
+}
+
+.letter h2 {
+  text-align: center;
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  color: #bd5b82;
+  margin: 0 0 30px;
+}
+
+#typed {
+  font-family: 'Caveat',cursive;
+  font-size: clamp(23px,5.5vw,29px);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.3px;
+  color: #704257;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.signature {
+  display: block;
+  width: 175px;
+  max-height: 100px;
+  object-fit: contain;
+  margin: 30px 0 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.buttons {
+  display: none;
+  margin-top: 22px;
+}
+
+button {
+  border: none;
+  background: #d96f99;
+  color: white;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #bd527c;
+}
+
+.footer {
+  font-size: 12px;
+  color: #a66b83;
+  margin-top: 25px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #e879a5;
+  animation: float 10s linear infinite;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media(max-width:480px) {
+  .letter { padding: 27px 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>A Letter for You ♡</h1>
+  <div class="subtitle">Before the year comes to an end...</div>
+
+  <div class="envelope-wrap" id="envelopeWrap" onclick="openLetter()">
+    <div class="envelope" id="envelope">
+      <div class="seal">♥</div>
+    </div>
+    <div class="tap" id="tapText">Tap the envelope to open</div>
+  </div>
+
+  <article class="letter" id="letter">
+    <h2>Year End ♡</h2>
+    <div id="typed"></div>
+
+    <img
+      class="signature"
+      src="./signature.png"
+      alt="Handwritten signature"
+    >
+  </article>
+
+  <div class="buttons" id="buttons">
+    <button onclick="replay()">Read Again ♡</button>
+  </div>
+
+  <div class="footer">
+    A little message, written from the heart.
+  </div>
+
+</div>
+
+<script>
+const message = `Before this year officially comes to an end, I just want to leave you with a few words that I've been carrying in my heart. I don't know how you'll feel after reading this, but I hope you take a moment to understand every word because I mean all of it.
+
+First, thank you. Thank you for being one of the most meaningful parts of my year, for the memories we created, for the moments that made me genuinely happy, and for the kind of happiness I once thought I would get to experience with you for a much longer time. Things didn't turn out the way I prayed they would, and honestly, accepting that hasn't been easy. There were so many things I wished I could have done differently, so many moments when I wish I had understood you better, and so many things I wanted to give you but couldn't.
+
+I'm aware that I wasn't perfect. I know there were times when my efforts weren't enough, when my actions didn't meet your expectations, and when I failed to give you some of the things you wanted and deserved. But please know that my inability to give you everything never meant that I didn't want to. If there was one thing I genuinely wanted, it was to make you happy in whatever ways I could. I may have fallen short in many ways, but I hope you never question the sincerity of the love I gave you.
+
+I won't deny that a part of me wished things had ended differently. I once imagined welcoming another year with you, making more memories, celebrating little victories together, and having more ordinary days that somehow felt special just because you were there. But life doesn't always follow the plans we make in our hearts. Sometimes, we have to accept that someone we deeply wanted in our future may no longer see us in theirs.
+
+And even after everything, I don't want you to think that I wish anything bad for you. Quite the opposite. I hope you become genuinely happy. I hope you achieve everything you've been dreaming about, experience the things you've always wanted, and find countless reasons to smile even on your hardest days. I hope life becomes gentle with you, that you never have to question your worth, and that you always remember how deserving you are of beautiful things.
+
+If there's anything I wish you would remember about me, it's that there was once a guy who genuinely loved you with all his heart. A guy who may not have had everything to offer, who couldn't always get things right, and who had his own shortcomings, but whose feelings for you were never something he took lightly. I might not have been able to give you the world, but during the time we shared, I sincerely wished I could.
+
+I'm not sending this to change your mind, make you feel guilty, or ask for another chance. I just don't want another year to begin without expressing the gratitude and appreciation I still have for the person you once were in my life. You will always be part of a chapter that I won't pretend never happened.
+
+As the clock strikes twelve, I hope you welcome the new year with a peaceful heart and a genuine smile. May this year bring you closer to the life you've always wanted. Please take good care of yourself, never settle for a life that makes you forget your worth, and never stop becoming the person you want to be.
+
+Thank you for once being my happiness. Thank you for the memories, the lessons, and even the pain that taught me things I probably wouldn't have learned otherwise.
+
+I may be entering another year without you, but I sincerely hope it's a beautiful year for you. No matter how different our paths become, I will never regret having loved you.
+
+Happy New Year. I hope life gives you all the beautiful things that I once wished I could give you myself.`;
+
+let timer;
+
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+
+  document.getElementById("tapText").textContent =
+    "A message from the heart...";
+
+  setTimeout(() => {
+    document.getElementById("envelopeWrap").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("buttons").style.display = "block";
+    typeMessage();
+  }, 850);
+}
+
+function typeMessage() {
+  clearInterval(timer);
+
+  const target = document.getElementById("typed");
+  target.textContent = "";
+
+  let i = 0;
+
+  timer = setInterval(() => {
+    target.textContent += message.charAt(i);
+    i++;
+
+    if (i >= message.length) {
+      clearInterval(timer);
+    }
+  }, 13);
+}
+
+function replay() {
+  clearInterval(timer);
+
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("envelopeWrap").style.display = "block";
+  document.getElementById("envelope").classList.remove("open");
+  document.getElementById("tapText").textContent =
+    "Tap the envelope to open";
+  document.getElementById("typed").textContent = "";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+for (let i = 0; i < 16; i++) {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 9 + "s";
+  heart.style.fontSize = (12 + Math.random() * 17) + "px";
+
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
